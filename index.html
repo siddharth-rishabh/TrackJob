@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | ApplyFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="logo" href="#dashboard"><span class="logo__mark" aria-hidden="true">AF</span>ApplyFlow</a>
+      <nav class="nav" aria-label="Main">
+        <a class="nav__link" href="#dashboard" aria-current="page">Dashboard</a>
+        <a class="nav__link" href="#pipeline">Applications</a>
+      </nav>
+      <p class="sidebar__label">Personal Job Tracker</p>
+    </aside>
+
+    <main class="main" id="dashboard">
+      <header class="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Track your job search journey.</p>
+        </div>
+        <a class="btn btn--primary" href="#add-application">Add Application</a>
+      </header>
+
+      <section class="stats" aria-label="Application statistics">
+        <article class="stat stat--total">
+          <h2>Total Applications</h2>
+          <p class="stat__value">24</p>
+          <p class="stat__note">15 in progress, 9 closed</p>
+        </article>
+        <article class="stat stat--progress">
+          <h2>In Progress</h2>
+          <p class="stat__value">15</p>
+          <p class="stat__note">8 applied, 4 shortlisted, 3 interviewing</p>
+        </article>
+        <article class="stat stat--rejected">
+          <h2>Rejected</h2>
+          <p class="stat__value">7</p>
+          <p class="stat__note">Closed</p>
+        </article>
+        <article class="stat stat--selected">
+          <h2>Selected</h2>
+          <p class="stat__value">2</p>
+          <p class="stat__note">Closed</p>
+        </article>
+      </section>
+
+      <section class="pipeline" id="pipeline" aria-labelledby="pipeline-title">
+        <div class="pipeline__head">
+          <h2 id="pipeline-title">Application Pipeline</h2>
+          <p>Each application sits in the column for its current stage.</p>
+        </div>
+        <div class="board">
+        <section class="column" aria-labelledby="col-applied">
+          <header class="column__head">
+            <h3 id="col-applied">Applied</h3>
+            <span class="column__count" aria-label="8 applications">8</span>
+          </header>
+          <ul class="column__list">
+            <li>
+              <article class="job job--applied">
+                <div class="job__top">
+                  <h4 class="job__company">Razorpay</h4>
+                  <button type="button" class="icon-btn" aria-label="Edit Razorpay application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
+                </div>
+                <p class="job__role">Frontend Developer</p>
+                <p class="job__info"><span class="job__pay">₹9 LPA</span><span>Bengaluru</span></p>
+                <p class="job__tags"><span class="status">Applied</span><span class="tag">Full-time</span></p>
+                <p class="job__date">Applied <time datetime="2026-11-27">27 Nov 2026</time></p>
+              </article>
+            </li>
+            <li>
+              <article class="job job--applied">
+                <div class="job__top">
+                  <h4 class="job__company">Postman</h4>
+                  <button type="button" class="icon-btn" aria-label="Edit Postman application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
+                </div>
+                <p class="job__role">Software Development Engineer I</p>
+                <p class="job__info"><span class="job__pay">₹12 LPA</span><span>Bengaluru</span></p>
+                <p class="job__tags"><span class="status">Applied</span><span class="tag">Full-time</span></p>
+                <p class="job__date">Applied <time datetime="2026-11-24">24 Nov 2026</time></p>
+              </article>
+            </li>
+            <li>
+              <article class="job job--applied">
+                <div class="job__top">
+                  <h4 class="job__company">BrowserStack</h4>
+                  <button type="button" class="icon-btn" aria-label="Edit BrowserStack application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
+                </div>
+                <p class="job__role">Frontend Engineering Intern</p>
+                <p class="job__info"><span class="job__pay">₹35,000/month</span><span>Mumbai</span></p>
+                <p class="job__tags"><span class="status">Applied</span><span class="tag">Internship</span></p>
+                <p class="job__date">Applied <time datetime="2026-11-20">20 Nov 2026</time></p>
+              </article>
+            </li>
+          </ul>
+          <p class="column__more">Showing 3 of 8</p>
+        </section>
+        <section class="column" aria-labelledby="col-shortlisted">
+          <header class="column__head">
+            <h3 id="col-shortlisted">Resume Shortlisted</h3>
+            <span class="column__count" aria-label="4 applications">4</span>
+          </header>
+          <ul class="column__list">
+            <li>
+              <article class="job job--shortlisted">
+                <div class="job__top">
+                  <h4 class="job__company">Zoho</h4>
+                  <button type="button" class="icon-btn" aria-label="Edit Zoho application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
+                </div>
+                <p class="job__role">MERN Stack Developer</p>
+                <p class="job__info"><span class="job__pay">₹7 LPA</span><span>Chennai</span></p>
+                <p class="job__tags"><span class="status">Shortlisted</span><span class="tag">Full-time</span></p>
+                <p class="job__date">Applied <time datetime="2026-11-16">16 Nov 2026</time></p>
+              </article>
+            </li>
+            <li>
+              <article class="job job--shortlisted">
+                <div class="job__top">
+                  <h4 class="job__company">Groww</h4>
+                  <button type="button" class="icon-btn" aria-label="Edit Groww application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
+                </div>
+                <p class="job__role">React Developer Intern</p>
+                <p class="job__info"><span class="job__pay">₹40,000/month</span><span>Bengaluru</span></p>
+                <p class="job__tags"><span class="status">Shortlisted</span><span class="tag">Internship</span></p>
+                <p class="job__date">Applied <time datetime="2026-11-12">12 Nov 2026</time></p>
+              </article>
+            </li>
+          </ul>
+          <p class="column__more">Showing 2 of 4</p>
+        </section>
+        <section class="column" aria-labelledby="col-interviewing">
+          <header class="column__head">
+            <h3 id="col-interviewing">Interviewing</h3>
+            <span class="column__count" aria-label="3 applications">3</span>
+          </header>
+          <ul class="column__list">
+            <li>
+              <article class="job job--interview">
+                <div class="job__top">
+                  <h4 class="job__company">Freshworks</h4>
+                  <button type="button" class="icon-btn" aria-label="Edit Freshworks application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
+                </div>
+                <p class="job__role">Software Engineer Trainee</p>
+                <p class="job__info"><span class="job__pay">₹10 LPA</span><span>Chennai</span></p>
+                <p class="job__tags"><span class="status">Technical round</span><span class="tag">Full-time</span></p>
+                <p class="job__date">Applied <time datetime="2026-11-03">3 Nov 2026</time></p>
+              </article>
+            </li>
+            <li>
+              <article class="job job--interview">
+                <div class="job__top">
+                  <h4 class="job__company">Paytm</h4>
+                  <button type="button" class="icon-btn" aria-label="Edit Paytm application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
+                </div>
+                <p class="job__role">Full Stack Developer</p>
+                <p class="job__info"><span class="job__pay">₹8.5 LPA</span><span>Noida</span></p>
+                <p class="job__tags"><span class="status">HR round</span><span class="tag">Contract</span></p>
+                <p class="job__date">Applied <time datetime="2026-10-29">29 Oct 2026</time></p>
+              </article>
+            </li>
+          </ul>
+          <p class="column__more">Showing 2 of 3</p>
+        </section>
+        <section class="column" aria-labelledby="col-final">
+          <header class="column__head">
+            <h3 id="col-final">Final Status</h3>
+            <span class="column__count" aria-label="9 applications">9</span>
+          </header>
+          <ul class="column__list">
+            <li>
+              <article class="job job--selected">
+                <div class="job__top">
+                  <h4 class="job__company">Nagarro</h4>
+                  <button type="button" class="icon-btn" aria-label="Edit Nagarro application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
+                </div>
+                <p class="job__role">Associate Frontend Engineer</p>
+                <p class="job__info"><span class="job__pay">₹6.5 LPA</span><span>Gurugram</span></p>
+                <p class="job__tags"><span class="status">Selected</span><span class="tag">Full-time</span></p>
+                <p class="job__date">Applied <time datetime="2026-10-14">14 Oct 2026</time></p>
+              </article>
+            </li>
+            <li>
+              <article class="job job--rejected">
+                <div class="job__top">
+                  <h4 class="job__company">Infosys</h4>
+                  <button type="button" class="icon-btn" aria-label="Edit Infosys application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
+                </div>
+                <p class="job__role">Systems Engineer</p>
+                <p class="job__info"><span class="job__pay">₹3.6 LPA</span><span>Pune</span></p>
+                <p class="job__tags"><span class="status">Rejected</span><span class="tag">Full-time</span></p>
+                <p class="job__date">Applied <time datetime="2026-10-08">8 Oct 2026</time></p>
+              </article>
+            </li>
+            <li>
+              <article class="job job--rejected">
+                <div class="job__top">
+                  <h4 class="job__company">Swiggy</h4>
+                  <button type="button" class="icon-btn" aria-label="Edit Swiggy application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
+                </div>
+                <p class="job__role">SDE Apprentice</p>
+                <p class="job__info"><span class="job__pay">₹30,000/month</span><span>Bengaluru</span></p>
+                <p class="job__tags"><span class="status">Rejected</span><span class="tag">Apprenticeship</span></p>
+                <p class="job__date">Applied <time datetime="2026-10-05">5 Oct 2026</time></p>
+              </article>
+            </li>
+          </ul>
+          <p class="column__more">Showing 3 of 9</p>
+        </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Opened with the CSS :target selector. No data is saved. -->
+  <div class="modal" id="add-application" role="dialog" aria-labelledby="modal-title">
+    <div class="modal__panel">
+      <header class="modal__head">
+        <div>
+          <h2 id="modal-title">Add Application</h2>
+          <p>Record the role and the stage it is at now.</p>
+        </div>
+        <a class="icon-btn" href="#dashboard" aria-label="Close form"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></a>
+      </header>
+      <form class="form">
+        <div class="form__grid">
+        <div class="field">
+          <label for="company">Company name</label>
+          <input id="company" name="company" type="text" placeholder="e.g. Razorpay">
+        </div>
+        <div class="field">
+          <label for="role">Job role</label>
+          <input id="role" name="role" type="text" placeholder="e.g. Frontend Developer">
+        </div>
+        <div class="field">
+          <label for="package">Package</label>
+          <input id="package" name="package" type="text" placeholder="e.g. ₹9 LPA or ₹35,000/month">
+        </div>
+        <div class="field">
+          <label for="type">Employment type</label>
+          <select id="type" name="type">
+            <option value="">Select type</option>
+            <option>Full-time</option>
+            <option>Internship</option>
+            <option>Apprenticeship</option>
+            <option>Contract</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="location">Location</label>
+          <input id="location" name="location" type="text" placeholder="e.g. Bengaluru">
+        </div>
+        <div class="field">
+          <label for="mode">Work mode</label>
+          <select id="mode" name="mode">
+            <option value="">Select mode</option>
+            <option>Remote</option>
+            <option>Hybrid</option>
+            <option>On-site</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="date">Applied date</label>
+          <input id="date" name="date" type="date">
+        </div>
+        <div class="field">
+          <label for="source">Application source</label>
+          <input id="source" name="source" type="text" placeholder="e.g. LinkedIn, referral, careers page">
+        </div>
+        <div class="field field--wide">
+          <label for="status">Application status</label>
+          <select id="status" name="status">
+            <option value="">Select status</option>
+            <option>Applied</option>
+            <option>Resume Shortlisted</option>
+            <option>Interviewing</option>
+            <option>Selected</option>
+            <option>Rejected</option>
+          </select>
+        </div>
+        <div class="field field--wide">
+          <label for="remarks">Remarks</label>
+          <textarea id="remarks" name="remarks" rows="3" placeholder="Recruiter name, next step or follow-up date"></textarea>
+        </div>
+        </div>
+        <div class="form__actions">
+          <a class="btn btn--secondary" href="#dashboard">Cancel</a>
+          <button class="btn btn--primary" type="button">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
