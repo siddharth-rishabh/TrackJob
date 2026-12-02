@@ -1,7 +1,8 @@
 const totalApplications = document.querySelector("#totalApplication");
 const rejectedApplications = document.querySelector("#rejectedApplication");
-const progressApplication = document.querySelector("#progressApplication");
+const inProgressApplication = document.querySelector("#inProgressApplication");
 const selectedApplication = document.querySelector("#selectedApplication");
+const totalSummary = document.querySelector("#totalSummary");
 
 const data=[
     {
@@ -41,7 +42,17 @@ const data=[
     remarks:" "
 }]
 
+let total = data.length;
+let rejected = data.filter(a=>a.status=="Rejected").length;
+let selected = data.filter(a=>a.status=="Selected").length;
+let interviewing = data.filter(a=>a.status=="Interviewing").length;
+let shortlisted = data.filter(a=>a.status=="Shortlisted").length;
+let inProgress = total-(rejected + selected);
 
-totalApplications.textContent= data.length;
-rejectedApplications.textContent= data.filter(a=>a.status=="Rejected").length;
-selectedApplication.textContent= data.filter(a=>a.status=="Selected").length;
+totalApplications.textContent= total;
+rejectedApplications.textContent= rejected;
+selectedApplication.textContent= selected;
+inProgressApplication.textContent = inProgress;
+
+inProgressSummary.textContent = `${total} applied, ${shortlisted} shortlisted, ${interviewing} interviewing`
+totalSummary.textContent = `${inProgress} in progress, ${rejected} closed`
