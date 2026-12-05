@@ -1,8 +1,11 @@
-const totalApplications = document.querySelector("#totalApplication");
+const totalApplications = document.querySelectorAll(".totalApplication");
 const rejectedApplications = document.querySelector("#rejectedApplication");
 const inProgressApplication = document.querySelector("#inProgressApplication");
 const selectedApplication = document.querySelector("#selectedApplication");
 const totalSummary = document.querySelector("#totalSummary");
+const resumeShortlisted = document.querySelector("#resumeShortlisted");
+const interviewingApplication = document.querySelector("#interviewingApplication");
+const finalStatus= document.querySelector("#finalStatus");
 
 const data=[
     {
@@ -56,3 +59,11 @@ inProgressApplication.textContent = inProgress;
 
 inProgressSummary.textContent = `${total} applied, ${shortlisted} shortlisted, ${interviewing} interviewing`
 totalSummary.textContent = `${inProgress} in progress, ${rejected} closed`
+
+totalApplications.forEach(element => {
+    element.textContent = total;
+});
+
+resumeShortlisted.textContent = shortlisted;
+interviewingApplication.textContent = interviewing;
+finalStatus.textContent = selected+rejected;
