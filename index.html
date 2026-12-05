@@ -32,7 +32,7 @@
       <section class="stats" aria-label="Application statistics">
         <article class="stat stat--total">
           <h2>Total Applications</h2>
-          <p class="stat__value" id="totalApplication">24</p>
+          <p class="stat__value totalApplication">24</p>
           <p class="stat__note" id="totalSummary">15 in progress, 9 closed</p>
         </article>
         <article class="stat stat--progress">
@@ -61,43 +61,19 @@
         <section class="column" aria-labelledby="col-applied">
           <header class="column__head">
             <h3 id="col-applied">Applied</h3>
-            <span class="column__count" aria-label="8 applications">8</span>
+            <span class="column__count totalApplication" aria-label="8 applications">8</span>
           </header>
           <ul class="column__list">
             <li>
               <article class="job job--applied">
                 <div class="job__top">
-                  <h4 class="job__company">Razorpay</h4>
+                  <h4 class="job__company">[company name]</h4>
                   <button type="button" class="icon-btn" aria-label="Edit Razorpay application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
                 </div>
-                <p class="job__role">Frontend Developer</p>
-                <p class="job__info"><span class="job__pay">₹9 LPA</span><span>Bengaluru</span></p>
-                <p class="job__tags"><span class="status">Applied</span><span class="tag">Full-time</span></p>
-                <p class="job__date">Applied <time datetime="2026-11-27">27 Nov 2026</time></p>
-              </article>
-            </li>
-            <li>
-              <article class="job job--applied">
-                <div class="job__top">
-                  <h4 class="job__company">Postman</h4>
-                  <button type="button" class="icon-btn" aria-label="Edit Postman application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
-                </div>
-                <p class="job__role">Software Development Engineer I</p>
-                <p class="job__info"><span class="job__pay">₹12 LPA</span><span>Bengaluru</span></p>
-                <p class="job__tags"><span class="status">Applied</span><span class="tag">Full-time</span></p>
-                <p class="job__date">Applied <time datetime="2026-11-24">24 Nov 2026</time></p>
-              </article>
-            </li>
-            <li>
-              <article class="job job--applied">
-                <div class="job__top">
-                  <h4 class="job__company">BrowserStack</h4>
-                  <button type="button" class="icon-btn" aria-label="Edit BrowserStack application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
-                </div>
-                <p class="job__role">Frontend Engineering Intern</p>
-                <p class="job__info"><span class="job__pay">₹35,000/month</span><span>Mumbai</span></p>
-                <p class="job__tags"><span class="status">Applied</span><span class="tag">Internship</span></p>
-                <p class="job__date">Applied <time datetime="2026-11-20">20 Nov 2026</time></p>
+                <p class="job__role">[job role]</p>
+                <p class="job__info"><span class="job__pay">[package]</span><span>[location]</span></p>
+                <p class="job__tags"><span class="status">[status]</span><span class="tag">[type]</span></p>
+                <p class="job__date">Applied <time datetime="2026-11-27">[date]</time></p>
               </article>
             </li>
           </ul>
@@ -106,31 +82,19 @@
         <section class="column" aria-labelledby="col-shortlisted">
           <header class="column__head">
             <h3 id="col-shortlisted">Resume Shortlisted</h3>
-            <span class="column__count" aria-label="4 applications">4</span>
+            <span class="column__count" aria-label="4 applications" id="resumeShortlisted">4</span>
           </header>
           <ul class="column__list">
             <li>
               <article class="job job--shortlisted">
                 <div class="job__top">
-                  <h4 class="job__company">Zoho</h4>
+                  <h4 class="job__company">[company]</h4>
                   <button type="button" class="icon-btn" aria-label="Edit Zoho application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
                 </div>
-                <p class="job__role">MERN Stack Developer</p>
-                <p class="job__info"><span class="job__pay">₹7 LPA</span><span>Chennai</span></p>
-                <p class="job__tags"><span class="status">Shortlisted</span><span class="tag">Full-time</span></p>
-                <p class="job__date">Applied <time datetime="2026-11-16">16 Nov 2026</time></p>
-              </article>
-            </li>
-            <li>
-              <article class="job job--shortlisted">
-                <div class="job__top">
-                  <h4 class="job__company">Groww</h4>
-                  <button type="button" class="icon-btn" aria-label="Edit Groww application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
-                </div>
-                <p class="job__role">React Developer Intern</p>
-                <p class="job__info"><span class="job__pay">₹40,000/month</span><span>Bengaluru</span></p>
-                <p class="job__tags"><span class="status">Shortlisted</span><span class="tag">Internship</span></p>
-                <p class="job__date">Applied <time datetime="2026-11-12">12 Nov 2026</time></p>
+                <p class="job__role">[role]</p>
+                <p class="job__info"><span class="job__pay">[package]</span><span>[location]</span></p>
+                <p class="job__tags"><span class="status">[status]</span><span class="tag">[type]</span></p>
+                <p class="job__date">Applied <time datetime="2026-11-16">[date]</time></p>
               </article>
             </li>
           </ul>
@@ -139,31 +103,19 @@
         <section class="column" aria-labelledby="col-interviewing">
           <header class="column__head">
             <h3 id="col-interviewing">Interviewing</h3>
-            <span class="column__count" aria-label="3 applications">3</span>
+            <span class="column__count" aria-label="3 applications" id="interviewingApplication">13</span>
           </header>
           <ul class="column__list">
             <li>
               <article class="job job--interview">
                 <div class="job__top">
-                  <h4 class="job__company">Freshworks</h4>
+                  <h4 class="job__company">[company]</h4>
                   <button type="button" class="icon-btn" aria-label="Edit Freshworks application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
                 </div>
-                <p class="job__role">Software Engineer Trainee</p>
-                <p class="job__info"><span class="job__pay">₹10 LPA</span><span>Chennai</span></p>
-                <p class="job__tags"><span class="status">Technical round</span><span class="tag">Full-time</span></p>
-                <p class="job__date">Applied <time datetime="2026-11-03">3 Nov 2026</time></p>
-              </article>
-            </li>
-            <li>
-              <article class="job job--interview">
-                <div class="job__top">
-                  <h4 class="job__company">Paytm</h4>
-                  <button type="button" class="icon-btn" aria-label="Edit Paytm application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
-                </div>
-                <p class="job__role">Full Stack Developer</p>
-                <p class="job__info"><span class="job__pay">₹8.5 LPA</span><span>Noida</span></p>
-                <p class="job__tags"><span class="status">HR round</span><span class="tag">Contract</span></p>
-                <p class="job__date">Applied <time datetime="2026-10-29">29 Oct 2026</time></p>
+                <p class="job__role">[role]</p>
+                <p class="job__info"><span class="job__pay">[package]</span><span>[location]</span></p>
+                <p class="job__tags"><span class="status">[status]</span><span class="tag">[type]</span></p>
+                <p class="job__date">Applied <time datetime="2026-11-03">[date]</time></p>
               </article>
             </li>
           </ul>
@@ -172,45 +124,22 @@
         <section class="column" aria-labelledby="col-final">
           <header class="column__head">
             <h3 id="col-final">Final Status</h3>
-            <span class="column__count" aria-label="9 applications">9</span>
+            <span class="column__count" aria-label="9 applications" id="finalStatus">9</span>
           </header>
           <ul class="column__list">
             <li>
               <article class="job job--selected">
                 <div class="job__top">
-                  <h4 class="job__company">Nagarro</h4>
+                  <h4 class="job__company">[company]</h4>
                   <button type="button" class="icon-btn" aria-label="Edit Nagarro application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
                 </div>
-                <p class="job__role">Associate Frontend Engineer</p>
-                <p class="job__info"><span class="job__pay">₹6.5 LPA</span><span>Gurugram</span></p>
-                <p class="job__tags"><span class="status">Selected</span><span class="tag">Full-time</span></p>
-                <p class="job__date">Applied <time datetime="2026-10-14">14 Oct 2026</time></p>
+                <p class="job__role">[role]</p>
+                <p class="job__info"><span class="job__pay">[package]</span><span>[location]</span></p>
+                <p class="job__tags"><span class="status">[status]</span><span class="tag">[type]</span></p>
+                <p class="job__date">Applied <time datetime="2026-10-14">[date]</time></p>
               </article>
             </li>
-            <li>
-              <article class="job job--rejected">
-                <div class="job__top">
-                  <h4 class="job__company">Infosys</h4>
-                  <button type="button" class="icon-btn" aria-label="Edit Infosys application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
-                </div>
-                <p class="job__role">Systems Engineer</p>
-                <p class="job__info"><span class="job__pay">₹3.6 LPA</span><span>Pune</span></p>
-                <p class="job__tags"><span class="status">Rejected</span><span class="tag">Full-time</span></p>
-                <p class="job__date">Applied <time datetime="2026-10-08">8 Oct 2026</time></p>
-              </article>
-            </li>
-            <li>
-              <article class="job job--rejected">
-                <div class="job__top">
-                  <h4 class="job__company">Swiggy</h4>
-                  <button type="button" class="icon-btn" aria-label="Edit Swiggy application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
-                </div>
-                <p class="job__role">SDE Apprentice</p>
-                <p class="job__info"><span class="job__pay">₹30,000/month</span><span>Bengaluru</span></p>
-                <p class="job__tags"><span class="status">Rejected</span><span class="tag">Apprenticeship</span></p>
-                <p class="job__date">Applied <time datetime="2026-10-05">5 Oct 2026</time></p>
-              </article>
-            </li>
+
           </ul>
           <p class="column__more">Showing 3 of 9</p>
         </section>
