@@ -66,7 +66,6 @@
           <ul class="column__list appliedCards">
          
           </ul>
-          <p class="column__more">Showing 0 of 0</p>
         </section>
         <section class="column" aria-labelledby="col-shortlisted">
           <header class="column__head">
@@ -74,49 +73,24 @@
             <span class="column__count" aria-label="4 applications" id="resumeShortlisted">0</span>
           </header>
           <ul class="column__list shortlistedCards">
-            
+
           </ul>
-          <p class="column__more">Showing 0 of 0</p>
         </section>
         <section class="column" aria-labelledby="col-interviewing">
           <header class="column__head">
             <h3 id="col-interviewing">Interviewing</h3>
             <span class="column__count" aria-label="3 applications" id="interviewingApplication">0</span>
           </header>
-          <ul class="column__list">
-            <li>
-              <article class="job job--interview">
-                <div class="job__top">
-                  <h4 class="job__company">[company]</h4>
-                  <button type="button" class="icon-btn" aria-label="Edit Freshworks application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
-                </div>
-                <p class="job__role">[role]</p>
-                <p class="job__info"><span class="job__pay">[package]</span><span>[location]</span></p>
-                <p class="job__tags"><span class="status">[status]</span><span class="tag">[type]</span></p>
-                <p class="job__date">Applied <time datetime="2026-11-03">[date]</time></p>
-              </article>
-            </li>
+          <ul class="column__list interviewingCard">
+           
           </ul>
-          <p class="column__more">Showing 0 of 0</p>
         </section>
         <section class="column" aria-labelledby="col-final">
           <header class="column__head">
             <h3 id="col-final">Final Status</h3>
             <span class="column__count" aria-label="9 applications" id="finalStatus">0</span>
           </header>
-          <ul class="column__list">
-            <li>
-              <article class="job job--selected">
-                <div class="job__top">
-                  <h4 class="job__company">[company]</h4>
-                  <button type="button" class="icon-btn" aria-label="Edit Nagarro application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
-                </div>
-                <p class="job__role">[role]</p>
-                <p class="job__info"><span class="job__pay">[package]</span><span>[location]</span></p>
-                <p class="job__tags"><span class="status">[status]</span><span class="tag">[type]</span></p>
-                <p class="job__date">Applied <time datetime="2026-10-14">[date]</time></p>
-              </article>
-            </li>
+          <ul class="column__list finalCard">
 
           </ul>
           <p class="column__more">Showing 0 of 0</p>
@@ -199,7 +173,7 @@
         </div>
         <div class="form__actions">
           <a class="btn btn--secondary" href="#dashboard">Cancel</a>
-          <button class="btn btn--primary" type="button">Save</button>
+          <button class="btn btn--primary saveBtn" type="button">Save</button>
         </div>
       </form>
     </div>
