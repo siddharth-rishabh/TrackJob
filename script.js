@@ -11,7 +11,7 @@ const shortlistedCard= document.querySelector(".shortlistedCards");
 const interviewingCard= document.querySelector(".interviewingCard");
 const finalCard= document.querySelector(".finalCard");
 const inProgressSummary = document.querySelector("#inProgressSummary");
-
+const board = document.querySelector(".board");
 
 //Form handelling
 const companyName = document.querySelector("#company");
@@ -26,9 +26,12 @@ const jobStatus = document.querySelector("#status");
 const jobRemarks = document.querySelector("#remarks");
 const saveBtn = document.querySelector(".saveBtn");
 const form = document.querySelector(".form");
+ let editId = null;
+
 
 const data=[
     {
+    id:1,
     name:"Razorpay",
     role:"Software Engineer",
     package:"7",
@@ -41,6 +44,7 @@ const data=[
     remarks:" "
 },
  {
+    id: 2,
     name:"Zoho",
     role:"Software Developer",
     package:"5",
@@ -53,6 +57,7 @@ const data=[
     remarks:" "
 },
  {
+    id:3,
     name:"Groww",
     role:"React Developer Intern",
     package:"7",
@@ -65,6 +70,7 @@ const data=[
     remarks:" "
 },
 {
+    id:4,
     name:"Zerodha",
     role:"Software Developer Intern",
     package:"5",
@@ -77,6 +83,7 @@ const data=[
     remarks:" "
 },
 {
+    id:5,
     name:"Notion",
     role:"Software Engineer",
     package:"12",
@@ -88,6 +95,8 @@ const data=[
     status:"Rejected",
     remarks:" "
 }]
+
+let nextId=6;
 
 function renderDashboard(){
 let total = data.length;
@@ -124,7 +133,7 @@ function showData(category, card){
               <article class="job job--applied">
                 <div class="job__top">
                   <h4 class="job__company">${item.name}</h4>
-                  <button type="button" class="icon-btn" aria-label="Edit Razorpay application"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
+                  <button type="button" class="icon-btn" aria-label="Edit Razorpay application" data-id="${item.id}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
                 </div>
                 <p class="job__role">${item.role}</p>
                 <p class="job__info"><span class="job__pay">${item.package} LPA</span><span>${item.location}</span></p>
@@ -136,6 +145,33 @@ function showData(category, card){
 
 })
 }
+
+board.addEventListener("click", (e)=>{
+    const editBtn= e.target.closest(".icon-btn");
+    if(!editBtn){
+        return;
+    }
+    const applicationId= Number(editBtn.dataset.id);
+    console.log(editBtn);
+    console.log(applicationId);
+    // const result = data.find(applicationId);
+    const application = data.find((item)=> item.id === applicationId);
+    console.log(application);
+    window.location.hash = "add-application";
+    companyName.value = application.name;
+    jobRole.value = application.role;
+    jobPackage.value = application.package;
+    jobType.value = application.type;
+    jobLocation.value = application.location;
+    jobMode.value = application.mode;
+    jobDate.value = application.appliedDate;
+    jobSource.value = application.source;
+    jobStatus.value = application.status;
+    jobRemarks.value = application.remarks;
+
+
+    editId = application.id;
+})
 
 showData(applied, appliedCard);
 showData(shortlisted, shortlistedCard);
@@ -160,12 +196,23 @@ function saveApplication (e){
     remarks:" "
     };
 
-    data.push(application);
+    if(editId!==null){
+        const index = data.findIndex((item)=> item.id===editId);
+        application.id = editId;
+        data.splice(index,1, application);
+    }else{
+        application.id = nextId++;
+        data.push(application);   
+    }
+
+    editId = null;
     renderDashboard();
     form.reset();
      window.location.hash = "dashboard";
     console.log("saved");
     console.log(data);
+
+   
 }
 
 saveBtn.addEventListener("click", saveApplication);
