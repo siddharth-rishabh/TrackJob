@@ -38,7 +38,7 @@ const data=[
     type:"Full-time",
     location:"Gurgaon",
     mode:"On-site",
-    appliedDate:"03-12-2026",
+    appliedDate:"2026-12-03",
     source:"Naukari",
     status:"Applied",
     remarks:" "
@@ -51,7 +51,7 @@ const data=[
     type:"Full-time",
     location:"Gurgaon",
     mode:"On-site",
-    appliedDate:"03-12-2026",
+    appliedDate:"2026-12-03",
     source:"Referral",
     status:"Interviewing",
     remarks:" "
@@ -64,7 +64,7 @@ const data=[
     type:"Internship",
     location:"Gurgaon",
     mode:"On-site",
-    appliedDate:"03-12-2026",
+    appliedDate:"2026-12-03",
     source:"LinkedIn",
     status:"Selected",
     remarks:" "
@@ -77,7 +77,7 @@ const data=[
     type:"Internship",
     location:"Gurgaon",
     mode:"On-site",
-    appliedDate:"03-12-2026",
+    appliedDate:"2026-12-03",
     source:"Career",
     status:"Shortlisted",
     remarks:" "
@@ -90,7 +90,7 @@ const data=[
     type:"Full-time",
     location:"Noida",
     mode:"On-site",
-    appliedDate:"03-12-2026",
+    appliedDate:"2026-12-03",
     source:"Career",
     status:"Rejected",
     remarks:" "
@@ -134,6 +134,9 @@ function showData(category, card){
                 <div class="job__top">
                   <h4 class="job__company">${item.name}</h4>
                   <button type="button" class="icon-btn" aria-label="Edit Razorpay application" data-id="${item.id}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
+                  <button class="delete-btn" data-id="${item.id}">
+    Delete
+</button>
                 </div>
                 <p class="job__role">${item.role}</p>
                 <p class="job__info"><span class="job__pay">${item.package} LPA</span><span>${item.location}</span></p>
@@ -146,8 +149,28 @@ function showData(category, card){
 })
 }
 
+
+
+showData(applied, appliedCard);
+showData(shortlisted, shortlistedCard);
+showData(interviewing, interviewingCard);
+showData(finalStatusApplications, finalCard);
+
+}
+
 board.addEventListener("click", (e)=>{
     const editBtn= e.target.closest(".icon-btn");
+    const dltBtn= e.target.closest(".delete-btn");
+
+    if(dltBtn){
+        const applicationId = Number(dltBtn.dataset.id);
+        const index = data.findIndex((item=> item.id === applicationId));
+
+        data.splice(index, 1);
+        renderDashboard();
+        return;
+    }
+
     if(!editBtn){
         return;
     }
@@ -173,12 +196,7 @@ board.addEventListener("click", (e)=>{
     editId = application.id;
 })
 
-showData(applied, appliedCard);
-showData(shortlisted, shortlistedCard);
-showData(interviewing, interviewingCard);
-showData(finalStatusApplications, finalCard);
 
-}
 //form handelling
 function saveApplication (e){
     e.preventDefault();
