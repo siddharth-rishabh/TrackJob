@@ -79,7 +79,7 @@ const data=[
     mode:"On-site",
     appliedDate:"2026-12-03",
     source:"Career",
-    status:"Shortlisted",
+    status:"Resume Shortlisted",
     remarks:" "
 },
 {
@@ -103,21 +103,20 @@ let total = data.length;
 let rejected = data.filter(a=>a.status=="Rejected").length;
 let selected = data.filter(a=>a.status=="Selected").length;
 let interviewing = data.filter(a=>a.status=="Interviewing");
-let shortlisted = data.filter(a=>a.status=="Shortlisted");
+let shortlisted = data.filter(a=>a.status=="Resume Shortlisted");
 let applied= data.filter(a=>a.status=="Applied");
 let finalStatusApplications= data.filter(a=>a.status=="Rejected" || a.status=="Selected");
 let inProgress = total-(rejected + selected);
 
-totalApplications.textContent= total;
 rejectedApplications.textContent= rejected;
 selectedApplication.textContent= selected;
 inProgressApplication.textContent = inProgress;
 
-inProgressSummary.textContent = `${total} applied, ${shortlisted.length} shortlisted, ${interviewing.length} interviewing`
+inProgressSummary.textContent = `${applied.length} applied, ${shortlisted.length} shortlisted, ${interviewing.length} interviewing`
 totalSummary.textContent = `${inProgress} in progress, ${rejected} closed`
 
 totalApplications.forEach(element => {
-    element.textContent = total;
+    element.textContent = applied.length;
 });
 
 resumeShortlisted.textContent = shortlisted.length;
