@@ -26,6 +26,24 @@
           <h1>Dashboard</h1>
           <p>Track your job search journey.</p>
         </div>
+        <div class="search-controls">
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="Search company or job role..."
+  >
+
+  <select id="statusFilter">
+    <option value="All">All Status</option>
+    <option value="Applied">Applied</option>
+    <option value="Resume Shortlisted">Resume Shortlisted</option>
+    <option value="Interviewing">Interviewing</option>
+    <option value="Rejected">Rejected</option>
+    <option value="Selected">Selected</option>
+  </select>
+
+  <button id="searchBtn" class="btn btn--primary">Search</button>
+</div>
         <a class="btn btn--primary" href="#add-application">Add Application</a>
       </header>
 
@@ -51,7 +69,20 @@
           <p class="stat__note">Closed</p>
         </article>
       </section>
+<section class="search-results" id="searchResults" hidden>
+  <div class="pipeline__head">
+    <div>
+      <h2>Search Results</h2>
+      <p id="resultsCount">0 applications found</p>
+    </div>
 
+    <button id="backToDashboard" class="btn">
+      Back to Dashboard
+    </button>
+  </div>
+
+  <ul class="column__list" id="resultsList"></ul>
+</section>
       <section class="pipeline" id="pipeline" aria-labelledby="pipeline-title">
         <div class="pipeline__head">
           <h2 id="pipeline-title">Application Pipeline</h2>
