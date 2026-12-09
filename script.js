@@ -12,6 +12,11 @@ const interviewingCard= document.querySelector(".interviewingCard");
 const finalCard= document.querySelector(".finalCard");
 const inProgressSummary = document.querySelector("#inProgressSummary");
 const board = document.querySelector(".board");
+const searchInp = document.querySelector("#searchInput");
+const statusFilter = document.querySelector("#statusFilter").value;
+const searchBtn = document.querySelector("#searchBtn");
+const searchResults = document.querySelector("#searchResults");
+const resultsList = document.querySelector("#resultsList");
 
 //Form handelling
 const companyName = document.querySelector("#company");
@@ -133,9 +138,7 @@ function showData(category, card){
                 <div class="job__top">
                   <h4 class="job__company">${item.name}</h4>
                   <button type="button" class="icon-btn" aria-label="Edit Razorpay application" data-id="${item.id}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
-                  <button class="delete-btn" data-id="${item.id}">
-    Delete
-</button>
+                  <button class="delete-btn" data-id="${item.id}">Delete</button>
                 </div>
                 <p class="job__role">${item.role}</p>
                 <p class="job__info"><span class="job__pay">${item.package} LPA</span><span>${item.location}</span></p>
@@ -231,8 +234,38 @@ function saveApplication (e){
 
    
 }
-
 saveBtn.addEventListener("click", saveApplication);
+
+
+// searching and filtering
+function searching(){
+    const srchInput = searchInp.value.toLowerCase();
+    const dataSearch = data.filter(item => Object.values(item).join(" ").toLowerCase().includes(srchInput));
+    resultsList.innerHTML = "";
+    dataSearch.forEach((item)=>{
+        const card = document.createElement("div");
+        card.innerHTML = `<article class="job job--applied">
+                <div class="job__top">
+                  <h4 class="job__company">${item.name}</h4>
+                  <button type="button" class="icon-btn" aria-label="Edit Razorpay application" data-id="${item.id}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button>
+                  <button class="delete-btn" data-id="${item.id}">Delete</button>
+                </div>
+                <p class="job__role">${item.role}</p>
+                <p class="job__info"><span class="job__pay">${item.package} LPA</span><span>${item.location}</span></p>
+                <p class="job__tags"><span class="status">${item.status}</span><span class="tag">${item.type}</span></p>
+                <p class="job__date">Applied on <time datetime="2026-11-27">${item.appliedDate}</time></p>
+              </article>`
+
+              resultsList.appendChild(card);
+
+              console.log(card);
+})
+document.querySelector("#pipeline").hidden = true;
+searchResults.hidden = false;
+}
+searchBtn.addEventListener("click", searching);
+
+
 
 // const data = localStorage.setItem('applications', JSON.stringify(applications))
 
